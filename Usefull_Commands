@@ -51,3 +51,5 @@ set breakpoint on socket receive function:
 
 bp wsock32!recv
 bp WS2_32!recv
+============
+fn+ESP navigate back in IDA
