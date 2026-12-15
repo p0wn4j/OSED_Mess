@@ -9,7 +9,7 @@ increase the size of the buffer we send to determine if this results in more spa
 
 void *memcpy(void *dest, const void *src, size_t n);
 
-Remember there are NO BAD CHARS due in memcpy call (mostly it's about \x00 bytes).
+Remember there are NO BAD CHARS due in memcpy call (mostly it's about \x00 bytes), same for memmove function.
 
 ==========================================================================
 
