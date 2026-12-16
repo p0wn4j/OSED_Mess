@@ -38,3 +38,6 @@ corrupting the payload before it can finish decoding.
 CPU reads the address of an instruction in little-endian format, while data is often read and written in big-endian format.
 
 ==========================================================================
+
+Weaponization is a basic requirement. The target machine operating system environment version may be different from the debugger, 
+so the gadget can only use the program itself and cannot use the system DLL
