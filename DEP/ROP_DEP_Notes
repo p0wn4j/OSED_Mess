@@ -88,7 +88,7 @@ or
 clc ; ret ;
 sbb ecx, ecx; ret ;
 ================================
-mov eax, ebx ; ret analogues
+mov ebx, eax ; ret analogues
 
 push eax; ... ; pop ebx ; ... ret
 
