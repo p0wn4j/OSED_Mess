@@ -1,3 +1,28 @@
+==============================
+mostly use this way
+
+;;;;; create temporary section to connect our string value to local parameter: local_file_path ---> v_local_file_path, 
+;;;;; and use the same target_register and reg_src
+;;;;; push_string in the end will push esp and pop <target_reg>
+
+"   create_local_file_path:",
+    push_string(local_file_path, target_reg="esi"),
+    var.write_var(v_local_file_path, reg_src="esi"),
+
+"   call_urldownloadtofile:                    ",
+"       xor eax, eax                       ",
+"       push eax                           ",
+"       push eax                           ",
+
+;;;; call var.push_var_value on that variable
+var.push_var_value(v_local_file_path, "ebx"),
+
+var.push_var_value(v_remote_file_url, "ebx"),
+"       push eax                           ",
+var.call_function(f_url_download_to_file),
+
+==============================
+
 1) we push the string + '\0' backwards to the stack (this can change based on length % 4)
 for instance (string ws2_32.dll):
     " load_ws2_32:                       "  #
