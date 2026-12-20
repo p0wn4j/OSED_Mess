@@ -1,3 +1,29 @@
+"""
+SC_HANDLE scm = OpenSCManagerA(NULL, NULL, SC_MANAGER_ALL_ACCESS);
+SC_HANDLE svc = CreateServiceA(
+    scm,
+    "OSEDsvc",
+    "OSEDsvc",
+    SERVICE_ALL_ACCESS,
+    SERVICE_WIN32_OWN_PROCESS,
+    SERVICE_AUTO_START,
+    SERVICE_ERROR_NORMAL,
+    "C:\\Windows\\Temp\\svc.exe",
+    NULL, NULL, NULL, NULL, NULL
+);
+StartServiceA(svc, 0, NULL);
+CloseServiceHandle(svc);
+CloseServiceHandle(scm);
+
+Key constants:
+Constant	Value
+SERVICE_ALL_ACCESS	0x000F01FF
+SERVICE_WIN32_OWN_PROCESS	0x10
+SERVICE_AUTO_START	0x2
+SERVICE_DEMAND_START	0x3
+SERVICE_ERROR_NORMAL	0x1
+"""
+
 """Bring-your-own-shellcode example for ``shellcoder-v2.py --custom``.
 
 This wrapper demonstrates the custom-module contract while reusing the
