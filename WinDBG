@@ -88,4 +88,6 @@ Fortunately for us, these can be temporarily disabled in WinDbg. To avoid stoppi
 0:003> bc *
 
 0:003> g
-
+============
+Get last error
+in WinDbg use !gle; on x86 the TEB LastErrorValue is at fs:[0x34]
