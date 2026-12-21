@@ -5,6 +5,13 @@ educational bind-shell builder as a starting point for further changes.
 """
 
 '''
+If FtpGetFileA fails, check:
+- InternetConnectA returned non-NULL.
+- INTERNET_FLAG_PASSIVE is set (active FTP often fails behind NAT).
+- Username/password are correct.
+- Remote path is relative to the FTP root (e.g., payload.exe, not /tmp/ftp/payload.exe).
+- FTP_TRANSFER_TYPE_BINARY is set.
+
 #include <windows.h>
 #include <wininet.h>
 #include <stdio.h>
