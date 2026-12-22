@@ -1,0 +1,122 @@
+================================================================
+LDR_DATA_TABLE_ENTRY 
+
+typedef struct _LDR_DATA_TABLE_ENTRY {
+    LIST_ENTRY InLoadOrderLinks;             // +0x00 (8 bytes)
+    LIST_ENTRY InMemoryOrderLinks;           // +0x08 (8 bytes)
+    LIST_ENTRY InInitializationOrderLinks;   // +0x10 (8 bytes)
+    PVOID DllBase;                           // +0x18
+    PVOID EntryPoint;                        // +0x1C
+    ULONG SizeOfImage;                       // +0x20
+    UNICODE_STRING FullDllName;              // +0x24 (8 bytes)
+    UNICODE_STRING BaseDllName;              // +0x2C (8 bytes)
+    ...
+} LDR_DATA_TABLE_ENTRY;
+
+Key offsets:
+
+InLoadOrderLinks +0x00
+InMemoryOrderLinks +0x08
+InInitializationOrderLinks +0x10
+DllBase +0x18
+FullDllName +0x24
+BaseDllName +0x2C
+Deltas include +8, +0xC, +8.
+================================================================
+
+WIN32_FIND_DATAA — +8 FILETIME and +0x100 array
+
+typedef struct _WIN32_FIND_DATAA {
+    DWORD dwFileAttributes;          // +0x000
+    FILETIME ftCreationTime;         // +0x004 (8 bytes)
+    FILETIME ftLastAccessTime;       // +0x00C (8 bytes)
+    FILETIME ftLastWriteTime;        // +0x014 (8 bytes)
+    DWORD nFileSizeHigh;             // +0x01C
+    DWORD nFileSizeLow;              // +0x020
+    DWORD dwReserved0;               // +0x024
+    DWORD dwReserved1;               // +0x028
+    CHAR cFileName[MAX_PATH];        // +0x02C
+    CHAR cAlternateFileName[14];     // +0x12C
+} WIN32_FIND_DATAA;                  // size 0x140
+
+Deltas:
+
+dwFileAttributes → ftCreationTime: +4
+each FILETIME: +8
+nFileSizeHigh → nFileSizeLow: +4
+dwReserved1 → cFileName: +4
+cFileName → cAlternateFileName: +0x100 (MAX_PATH = 260)
+
+================================================================
+
+WSADATA
+
+typedef struct _WSADATA {
+    WORD wVersion;               // +0x000
+    WORD wHighVersion;           // +0x002
+    char szDescription[257];     // +0x004
+    char szSystemStatus[129];    // +0x105
+    unsigned short iMaxSockets;  // +0x186
+    unsigned short iMaxUdpDg;    // +0x188
+    char *lpVendorInfo;          // +0x18C
+} WSADATA;                       // size 0x190
+
+Deltas:
+
+wVersion → wHighVersion: +2
+wHighVersion → szDescription: +2
+szDescription → szSystemStatus: +0x101 (257 bytes)
+szSystemStatus → iMaxSockets: +0x81 (129 bytes)
+iMaxSockets → iMaxUdpDg: +2
+iMaxUdpDg → lpVendorInfo: +2
+
+================================================================
+sockaddr_in
+
+typedef struct sockaddr_in {
+    short sin_family;       // +0x00
+    u_short sin_port;       // +0x02
+    struct in_addr sin_addr;// +0x04
+    char sin_zero[8];       // +0x08
+} SOCKADDR_IN;              // size 0x10
+
+Deltas: +2, +2, +4.
+
+================================================================
+union U {
+    DWORD d;     // +0
+    BYTE  b[6];  // +0
+};
+----------------------
+union V {
+    WORD w;      // +0
+    BYTE b[3];   // +0
+};
+----------------------
+struct S {
+    DWORD a;          // +0
+    union {
+        DWORD d;      // +4
+        BYTE  b[4];   // +4
+    } u;
+    DWORD c;          // +8
+};
+
+The union base is +4.
+- u.d is at +4
+- u.b[0] is at +4
+- u.b[3] is at +7
+- c is at +8
+----------------------
+typedef struct _OVERLAPPED {
+    ULONG_PTR Internal;      // +0x00
+    ULONG_PTR InternalHigh;  // +0x04
+    union {
+        struct {
+            DWORD Offset;      // +0x08
+            DWORD OffsetHigh;  // +0x0C
+        };
+        PVOID Pointer;         // +0x08
+    };
+    HANDLE hEvent;           // +0x10
+} OVERLAPPED;
